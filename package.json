@@ -10,15 +10,23 @@
     "db:gen": "prisma generate --no-hints",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio --browser none",
-    "db:reset": "prisma migrate reset"
+    "db:reset": "prisma migrate reset",
+    "contract:emit": "prisma contract emit"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "7",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
     "hono": "^5.0.0",
-    "prisma": "^8.0.1"
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.8"
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
     "@types/bun": "latest",
+    "@types/node": "^26.6.12",
+    "prisma": "^7.10.1",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
