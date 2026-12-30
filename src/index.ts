@@ -9,10 +9,44 @@ app.get("/", (c) => {
   });
 });
 
-app.get("/tasks", async (c) => {
-  const tasks = await db.task.findmany();
+// Get all topics
+app.get("/topics", async (c) => {
+  const topics = await db.topic.findMany({
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
 
-  return c.json(tasks);
+  return c.json({
+    success: true,
+    message: "Topics retrieved successfully",
+    data: topics,
+  });
+});
+
+// Get topic by ID
+app.get("/topics/:id", async (c) => {
+  const { id } = c.req.param();
+
+  const topic = await db.topic.findUnique({
+    where: { id },
+  });
+
+  if (!topic) {
+    return c.json(
+      {
+        success: false,
+        message: "Topic not found",
+      },
+      404,
+    );
+  }
+
+  return c.json({
+    success: true,
+    message: "Topic retrieved successfully",
+    data: topic,
+  });
 });
 
 export default app;
